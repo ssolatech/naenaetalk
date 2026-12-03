@@ -1,0 +1,44 @@
+/* =============================================================
+   디자인 토큰 — 앱 전체 색상·크기는 여기서만 바꿉니다.
+   톤: 카카오톡보다 연한 노랑~주황, 눈이 편하고 친근한 느낌
+   ============================================================= */
+:root {
+  /* ── 색상 ── */
+  --color-bg: #fffaf0;            /* 배경: 따뜻한 크림색 */
+  --color-card: #ffffff;          /* 카드·목록·탭 바 바탕 */
+  --color-primary: #ffc95e;       /* 메인: 연한 노랑-주황 (캐릭터 몸 색) */
+  --color-primary-soft: #ffefcc;  /* 메인의 아주 연한 버전 (프로필 배경, 눌림 효과) */
+  --color-secondary: #f5a46b;     /* 보조: 부드러운 주황 (포인트) */
+  --color-text: #3b3128;          /* 텍스트: 검정 대신 따뜻한 짙은 갈색 */
+  --color-text-sub: #8e8174;      /* 보조 텍스트: 시간, 미리보기, 설명 */
+  --color-divider: #f1e7d9;       /* 구분선 */
+
+  --color-badge: #e8743b;         /* 안 읽은 개수 배지 */
+  --color-badge-text: #ffffff;
+  --color-page-outside: #f3eadb;  /* PC에서 폰 화면 바깥 여백 */
+
+  /* ── 글자 ── */
+  --font-family: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Noto Sans KR',
+    'Malgun Gothic', 'Segoe UI', sans-serif;
+  --font-size-xs: 11px;
+  --font-size-sm: 13px;
+  --font-size-md: 15px;
+  --font-size-lg: 17px;
+  --font-size-xl: 20px;
+
+  /* ── 간격·모양 ── */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-full: 999px;
+
+  /* ── 레이아웃 ── */
+  --app-max-width: 430px;
+  --header-height: 52px;
+  --tabbar-height: 58px;
+}

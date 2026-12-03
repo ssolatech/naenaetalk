@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- 기본 프로필 캐릭터 (임시) : 머리에 새싹이 난 말랑한 콩 -->
+  <!-- 교체 방법: 이 파일을 새 그림(viewBox 0 0 100 100)으로 바꾼 뒤 `npm run icons` 실행 -->
+  <path d="M50 24 C71 24 83 41 83 62 C83 81 68 90 50 90 C32 90 17 81 17 62 C17 41 29 24 50 24 Z" fill="#FFC95E" stroke="#F0AE45" stroke-width="2"/>
+  <ellipse cx="33" cy="41" rx="6" ry="3.5" fill="#FFFFFF" opacity="0.55" transform="rotate(-35 33 41)"/>
+  <path d="M50 25 C50 20 50.5 17 52 13" stroke="#7FB36F" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M51 18 C45 11 37 11 34 15 C39 20 46 21 51 18 Z" fill="#9CCB8B"/>
+  <path d="M52 14 C57 7 65 7 68 10 C63 16 57 17 52 14 Z" fill="#9CCB8B"/>
+  <path d="M35 59 Q40 54 45 59" stroke="#3B3128" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <path d="M55 59 Q60 54 65 59" stroke="#3B3128" stroke-width="3" stroke-linecap="round" fill="none"/>
+  <ellipse cx="31" cy="67" rx="5.5" ry="3.2" fill="#F5A46B" opacity="0.65"/>
+  <ellipse cx="69" cy="67" rx="5.5" ry="3.2" fill="#F5A46B" opacity="0.65"/>
+  <path d="M46.5 66 Q50 69.5 53.5 66" stroke="#3B3128" stroke-width="2.5" stroke-linecap="round" fill="none"/>
+</svg>
