@@ -1,5 +1,5 @@
 // =============================================================
-// 가짜 데이터 (1단계 화면 확인용)
+// 가짜 데이터 (가입 후 예시로 보여주는 친구·채팅)
 // - 등장인물은 모두 가상 인물입니다.
 // - photo 가 null 이면 프로필을 설정하지 않은 사람 → 기본 캐릭터로 보입니다.
 // - 사진 파일은 public/mock-photos 폴더에 있습니다.
@@ -7,8 +7,12 @@
 // - 채팅 시간은 '지금으로부터 얼마 전'으로 적어 두어서, 언제 열어도 자연스럽게 보입니다.
 // =============================================================
 
+import { loadAccount } from './account'
+
 export type Person = {
   id: string
+  /** 사용자가 정한 아이디 (친구 검색·중복 확인에 쓰임) */
+  userId: string
   name: string
   /** 프로필 사진 경로. null 이면 기본 캐릭터 */
   photo: string | null
@@ -36,12 +40,16 @@ export type MyProfile = Person & {
   background: string | null
 }
 
-/** 나 */
-export const me: MyProfile = {
-  id: 'me',
-  name: '나',
-  photo: null,
-  background: null,
+/** 나: 가입할 때 입력한 이름·아이디를 사용한다 */
+export function getMe(): MyProfile {
+  const account = loadAccount()
+  return {
+    id: 'me',
+    userId: account?.userId ?? '',
+    name: account?.name ?? '나',
+    photo: null,
+    background: null,
+  }
 }
 
 // ── 시간 도우미: 지금으로부터 얼마 전 ──
@@ -58,13 +66,13 @@ function daysAgo(days: number, hour: number, minute: number): Date {
 
 /** 친구 목록 (가나다순) */
 export const friends: Person[] = [
-  { id: 'f1', name: '강하린', photo: 'mock-photos/sunset.svg' },
-  { id: 'f2', name: '문도윤', photo: null },
-  { id: 'f3', name: '배서연', photo: 'mock-photos/plant.svg' },
-  { id: 'f4', name: '오지호', photo: null },
-  { id: 'f5', name: '윤채원', photo: 'mock-photos/coffee.svg' },
-  { id: 'f6', name: '임태오', photo: 'mock-photos/mountain.svg' },
-  { id: 'f7', name: '조은솔', photo: null },
+  { id: 'f1', userId: 'harin_k', name: '강하린', photo: 'mock-photos/sunset.svg' },
+  { id: 'f2', userId: 'doyoon_m', name: '문도윤', photo: null },
+  { id: 'f3', userId: 'seoyeon_b', name: '배서연', photo: 'mock-photos/plant.svg' },
+  { id: 'f4', userId: 'jiho_o', name: '오지호', photo: null },
+  { id: 'f5', userId: 'chaewon_y', name: '윤채원', photo: 'mock-photos/coffee.svg' },
+  { id: 'f6', userId: 'taeo_lim', name: '임태오', photo: 'mock-photos/mountain.svg' },
+  { id: 'f7', userId: 'eunsol_j', name: '조은솔', photo: null },
 ]
 
 /** 채팅방 목록 (최근 대화 순) */
@@ -132,7 +140,7 @@ export const chatRooms: ChatRoom[] = [
 
 /** 아이디로 사람 찾기 (나 포함) */
 export function findPerson(id: string): Person | undefined {
-  if (id === me.id) return me
+  if (id === 'me') return getMe()
   return friends.find((f) => f.id === id)
 }
 

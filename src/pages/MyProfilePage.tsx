@@ -1,10 +1,11 @@
 import { useNavigate } from 'react-router-dom'
 import { ProfileAction, ProfileView } from '../components/ProfileView'
-import { me } from '../data/mockData'
+import { getMe } from '../data/mockData'
 import { chatPathWith } from './chatPath'
 
 // 내 프로필 화면: 배경 + 프로필 + [나와 대화하기]
 export function MyProfilePage() {
+  const me = getMe()
   const navigate = useNavigate()
   return (
     <ProfileView

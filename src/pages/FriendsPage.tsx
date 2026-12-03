@@ -1,9 +1,10 @@
 import { Link } from 'react-router-dom'
 import { TopBar } from '../components/TopBar'
 import { Avatar } from '../components/Avatar'
-import { friends, me } from '../data/mockData'
+import { friends, getMe } from '../data/mockData'
 
 export function FriendsPage() {
+  const me = getMe()
   return (
     <div className="screen">
       <TopBar title="친구" />
