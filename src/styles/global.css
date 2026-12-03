@@ -349,3 +349,72 @@ button {
   font-size: var(--font-size-lg);
   font-weight: 600;
 }
+
+/* ── 프로필 화면 (배경 + 프로필) ── */
+.profile-screen {
+  position: relative;
+}
+
+/* 배경: 이미지가 없으면 기본 배경 */
+.profile-screen__bg {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, var(--color-primary-soft) 0%, var(--color-primary) 130%);
+  background-size: cover;
+  background-position: center;
+}
+
+.top-bar--overlay {
+  position: relative;
+  background: transparent;
+}
+
+.profile-screen__body {
+  position: relative;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--space-3);
+  padding: var(--space-6) var(--space-5) var(--space-6);
+}
+
+.profile-screen__body .avatar {
+  box-shadow: 0 4px 16px rgba(120, 90, 50, 0.15);
+}
+
+.profile-screen__name {
+  font-size: var(--font-size-xl);
+  font-weight: 700;
+}
+
+.my-profile:active {
+  background: var(--color-primary-soft);
+}
+
+/* 프로필 화면 아래 버튼 줄 */
+.profile-actions {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  gap: var(--space-6);
+  padding: var(--space-4) var(--space-5) calc(var(--space-5) + env(safe-area-inset-bottom));
+  border-top: 1px solid rgba(59, 49, 40, 0.1);
+}
+
+.profile-action {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--space-1);
+  min-width: 84px;
+  padding: var(--space-2);
+  border-radius: var(--radius-md);
+  font-size: var(--font-size-sm);
+  font-weight: 500;
+}
+
+.profile-action:active {
+  background: rgba(255, 255, 255, 0.45);
+}

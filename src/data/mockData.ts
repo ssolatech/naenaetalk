@@ -4,6 +4,7 @@
 // - photo 가 null 이면 프로필을 설정하지 않은 사람 → 기본 캐릭터로 보입니다.
 // - 사진 파일은 public/mock-photos 폴더에 있습니다.
 // - 이 파일만 고치면 친구 탭·채팅 탭 화면 내용이 바뀝니다.
+// - 채팅 시간은 '지금으로부터 얼마 전'으로 적어 두어서, 언제 열어도 자연스럽게 보입니다.
 // =============================================================
 
 export type Person = {
@@ -23,17 +24,36 @@ export type ChatRoom = {
   memberIds: string[]
   /** 마지막 메시지 미리보기 */
   lastMessage: string
-  /** 목록에 보이는 시간 (화면 확인용 고정 문구) */
-  time: string
+  /** 마지막 메시지 시간 */
+  lastMessageAt: Date
   /** 안 읽은 메시지 수 */
   unread: number
 }
 
+/** 내 프로필은 배경까지 가진다 */
+export type MyProfile = Person & {
+  /** 프로필 배경 이미지 경로. null 이면 기본 배경 */
+  background: string | null
+}
+
 /** 나 */
-export const me: Person = {
+export const me: MyProfile = {
   id: 'me',
   name: '나',
   photo: null,
+  background: null,
+}
+
+// ── 시간 도우미: 지금으로부터 얼마 전 ──
+function minutesAgo(min: number): Date {
+  return new Date(Date.now() - min * 60_000)
+}
+/** n일 전의 특정 시각 (예: daysAgo(1, 21, 10) → 어제 오후 9:10) */
+function daysAgo(days: number, hour: number, minute: number): Date {
+  const d = new Date()
+  d.setDate(d.getDate() - days)
+  d.setHours(hour, minute, 0, 0)
+  return d
 }
 
 /** 친구 목록 (가나다순) */
@@ -55,7 +75,7 @@ export const chatRooms: ChatRoom[] = [
     name: '주말 산책 모임',
     memberIds: ['f1', 'f3', 'f6'],
     lastMessage: '토요일 10시에 공원 입구에서 봐요!',
-    time: '오후 3:42',
+    lastMessageAt: minutesAgo(5),
     unread: 12,
   },
   {
@@ -63,7 +83,7 @@ export const chatRooms: ChatRoom[] = [
     type: 'direct',
     memberIds: ['f2'],
     lastMessage: '자료 보내줘서 고마워요 🙂',
-    time: '오후 1:15',
+    lastMessageAt: minutesAgo(47),
     unread: 1,
   },
   {
@@ -72,7 +92,7 @@ export const chatRooms: ChatRoom[] = [
     name: '스터디 3조',
     memberIds: ['f2', 'f4', 'f5', 'f7'],
     lastMessage: '다음 주 발표 순서 정했어요',
-    time: '오전 11:08',
+    lastMessageAt: minutesAgo(180),
     unread: 128,
   },
   {
@@ -80,7 +100,7 @@ export const chatRooms: ChatRoom[] = [
     type: 'direct',
     memberIds: ['f5'],
     lastMessage: '사진',
-    time: '어제',
+    lastMessageAt: daysAgo(1, 21, 10),
     unread: 0,
   },
   {
@@ -88,7 +108,7 @@ export const chatRooms: ChatRoom[] = [
     type: 'direct',
     memberIds: ['f1'],
     lastMessage: '천천히 답장해도 괜찮아요',
-    time: '어제',
+    lastMessageAt: daysAgo(1, 9, 30),
     unread: 0,
   },
   {
@@ -97,7 +117,7 @@ export const chatRooms: ChatRoom[] = [
     name: '우리 가족',
     memberIds: ['f4', 'f7'],
     lastMessage: '저녁 먹었어?',
-    time: '11월 28일',
+    lastMessageAt: daysAgo(5, 19, 0),
     unread: 3,
   },
   {
@@ -105,7 +125,7 @@ export const chatRooms: ChatRoom[] = [
     type: 'direct',
     memberIds: ['f6'],
     lastMessage: '네 그럼 그때 연락드릴게요',
-    time: '11월 25일',
+    lastMessageAt: daysAgo(8, 14, 20),
     unread: 0,
   },
 ]

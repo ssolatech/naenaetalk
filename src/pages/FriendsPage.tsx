@@ -8,11 +8,11 @@ export function FriendsPage() {
     <div className="screen">
       <TopBar title="친구" />
       <main className="page-body">
-        {/* 내 프로필 */}
-        <section className="my-profile">
+        {/* 내 프로필 — 누르면 프로필 화면 */}
+        <Link to="/me" className="my-profile">
           <Avatar photo={me.photo} size={60} />
           <span className="my-profile__name">{me.name}</span>
-        </section>
+        </Link>
 
         <h2 className="section-label">친구 {friends.length}</h2>
         <ul className="list">

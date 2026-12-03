@@ -1,6 +1,6 @@
 import { defineConfig, type Plugin } from 'vite'
 import react from '@vitejs/plugin-react'
-import { APP_CONFIG } from './src/config/app'
+import { APP_CONFIG } from './src/config/app.ts'
 
 // 앱 설정(src/config/app.ts)으로 manifest 를 만든다.
 // 앱 이름을 한 곳에서만 관리하기 위해 manifest 파일을 따로 두지 않는다.
